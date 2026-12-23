@@ -3,302 +3,293 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My Portfolio</title>
+    <title>Design by Alonzo | Work Portfolio</title>
+    <meta name="description" content="I create. You stare. We vibe. Logo, branding, poster, advertisement and social media design by Alonzo." />
+    <meta name="theme-color" content="#AFE1FE" />
+    <meta property="og:title" content="Design by Alonzo | Work Portfolio" />
+    <meta property="og:description" content="I create. You stare. We vibe. Logo, branding, poster, advertisement and social media design by Alonzo." />
+    <meta property="og:image" content="https://writtenbylawrde.github.io/CCIS5A-WDSL-Final-Project/assets/title_workportfolio.png" />
+    <link rel="icon" href="assets/optimized/logo.webp" type="image/webp" />
+    <link rel="preload" href="assets/fonts/web/narrow.woff" as="font" type="font/woff" crossorigin />
+    <script>
+      /* Runs before paint: "js" enables scripted states, "still" turns motion off. */
+      (function (c) {
+        var saved = null;
+        try { saved = localStorage.getItem('motion'); } catch (e) {}
+        c.add('js');
+        if (saved ? saved === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('still');
+      })(document.documentElement.classList);
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="shapes.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
 
   <body>
-    <!-- header -->
-    <header>
-      <div class="logo">
-        <img src="assets/logo_blue.png" alt="Graphic Designer Logo" class="logo-img" />
-      </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-      <nav aria-label="Primary">
+    <!-- shared folder artwork, reused with <use> -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="f-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#6FE3FF" /></linearGradient>
+        <linearGradient id="f-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#BB84FF" /></linearGradient>
+        <linearGradient id="f-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FF82EB" /></linearGradient>
+        <linearGradient id="f-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FF9B93" /></linearGradient>
+        <linearGradient id="f-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FCFF6B" /></linearGradient>
+        <symbol id="folder-back" viewBox="0 0 200 150"><path d="M10 14h58l18 18h96v110H10z" /></symbol>
+        <symbol id="folder-flap" viewBox="0 0 200 150"><path d="M24 62h62l14-13h94l-13 93H10z" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <a class="logo" href="index.html#hero" data-tag="home"><img src="assets/optimized/logo.webp" width="420" height="251" alt="Design by Alonzo, home" /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-word">Menu</span><i aria-hidden="true"></i></button>
+      <nav id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html#hero">Home</a></li>
-          <li><a href="index.html#about">About Me</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="projects.html">Works</a></li>
-          <li><a href="index.html#faqs">FAQs</a></li>
+          <li style="--c: var(--blue)"><a href="index.html#hero">Home</a></li>
+          <li style="--c: var(--purple)"><a href="index.html#about">About Me</a></li>
+          <li style="--c: var(--pink)"><a href="index.html#services">Services</a></li>
+          <li style="--c: var(--orange)"><a href="projects.html">Works</a></li>
+          <li style="--c: var(--yellow)"><a href="index.html#faqs">FAQs</a></li>
         </ul>
       </nav>
     </header>
 
-    <!-- hero -->
-    <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div class="wrapper" aria-hidden="true">
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div><div><span class="dot"></span></div>
-        <div><span class="dot"></span></div>
-      </div>
+    <main id="main" tabindex="-1">
+      <!-- hero -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="world back" data-world="hero" aria-hidden="true"></div>
 
-      <div class="hero-wordystuff">
-        <img src="assets/title_workportfolio.png" alt="Work Portfolio" class="hero-logo" />
+        <h1 id="hero-title" class="hero-title">
+          <span class="sr">Work Portfolio</span>
+          <span class="title-art" aria-hidden="true">
+            <span class="oval"></span><span class="halftone"></span>
+            <span class="row row-1"><span class="ltr" data-bouncy="letter">W</span><span class="ltr" data-bouncy="letter">o</span><span class="ltr" data-bouncy="letter">r</span><span class="ltr" data-bouncy="letter">k</span></span>
+            <span class="row row-2"><span class="ltr" data-bouncy="letter">P</span><span class="ltr" data-bouncy="letter">o</span><span class="ltr" data-bouncy="letter">r</span><span class="ltr" data-bouncy="letter">t</span><span class="ltr" data-bouncy="letter">f</span><span class="ltr" data-bouncy="letter">o</span><span class="ltr" data-bouncy="letter">l</span><span class="ltr" data-bouncy="letter">i</span><span class="ltr" data-bouncy="letter">o</span></span>
+            <span class="by">Design by<br />Alonzo</span><span class="year">2025™</span>
+          </span>
+        </h1>
 
-        <h1 id="hero-title" class="hero-tagline">I create. You stare. We vibe.</h1>
+        <div class="world front" data-layer="front" aria-hidden="true"></div>
 
-        <div class="folders-grid">
-          <div class="folder-item">
-            <img src="assets/folder_blue.png" alt="" class="folder-img" />
-            <a href="projects.html#logo-design" class="label-pill pill-blue">Logo Design</a>
-          </div>
-
-          <div class="folder-item">
-            <img src="assets/folder_purple.png" alt="" class="folder-img" />
-            <a href="projects.html#branding-identity" class="label-pill pill-purple">Branding Identity</a>
-          </div>
-
-          <div class="folder-item">
-            <img src="assets/folder_pink.png" alt="" class="folder-img" />
-            <a href="projects.html#poster-design" class="label-pill pill-pink">Poster Design</a>
-          </div>
-
-          <div class="folder-item">
-            <img src="assets/folder_orange.png" alt="" class="folder-img" />
-            <a href="projects.html#ad-design" class="label-pill pill-orange">Ad Design</a>
-          </div>
-
-          <div class="folder-item">
-            <img src="assets/folder_yellow.png" alt="" class="folder-img" />
-            <a href="projects.html#socmed-design" class="label-pill pill-yellow">Social Media</a>
-          </div>
+        <div class="hero-desk">
+          <p class="hero-tagline">I create. You stare. We <button type="button" class="vibe" data-tag="press it">vibe.</button></p>
+          <ul class="folders" aria-label="Project folders">
+          <li><a class="folder-link" href="projects.html#logo-design" data-bouncy="folder" data-tag="open">
+            <span class="folder"><svg class="f-back" viewBox="0 0 200 150" aria-hidden="true"><use href="#folder-back" /></svg><span class="peek"><img src="assets/optimized/logo_4-320.webp" alt="" width="320" height="311" draggable="false" /><img src="assets/optimized/logo_2-320.webp" alt="" width="320" height="320" draggable="false" /></span><svg class="f-flap" viewBox="0 0 200 150" aria-hidden="true" style="fill:url(#f-blue)"><use href="#folder-flap" /></svg></span>
+            <span class="label-pill pill-blue">Logo Design</span>
+          </a></li>
+          <li><a class="folder-link" href="projects.html#branding-identity" data-bouncy="folder" data-tag="open">
+            <span class="folder"><svg class="f-back" viewBox="0 0 200 150" aria-hidden="true"><use href="#folder-back" /></svg><span class="peek"><img src="assets/optimized/branding_3-320.webp" alt="" width="320" height="554" draggable="false" /><img src="assets/optimized/branding_1-320.webp" alt="" width="320" height="816" draggable="false" /></span><svg class="f-flap" viewBox="0 0 200 150" aria-hidden="true" style="fill:url(#f-purple)"><use href="#folder-flap" /></svg></span>
+            <span class="label-pill pill-purple">Branding Identity</span>
+          </a></li>
+          <li><a class="folder-link" href="projects.html#poster-design" data-bouncy="folder" data-tag="open">
+            <span class="folder"><svg class="f-back" viewBox="0 0 200 150" aria-hidden="true"><use href="#folder-back" /></svg><span class="peek"><img src="assets/optimized/poster_3-320.webp" alt="" width="320" height="320" draggable="false" /><img src="assets/optimized/poster_5-320.webp" alt="" width="320" height="320" draggable="false" /></span><svg class="f-flap" viewBox="0 0 200 150" aria-hidden="true" style="fill:url(#f-pink)"><use href="#folder-flap" /></svg></span>
+            <span class="label-pill pill-pink">Poster Design</span>
+          </a></li>
+          <li><a class="folder-link" href="projects.html#ad-design" data-bouncy="folder" data-tag="open">
+            <span class="folder"><svg class="f-back" viewBox="0 0 200 150" aria-hidden="true"><use href="#folder-back" /></svg><span class="peek"><img src="assets/optimized/ads_8-320.webp" alt="" width="320" height="320" draggable="false" /><img src="assets/optimized/ads_5-320.webp" alt="" width="320" height="320" draggable="false" /></span><svg class="f-flap" viewBox="0 0 200 150" aria-hidden="true" style="fill:url(#f-orange)"><use href="#folder-flap" /></svg></span>
+            <span class="label-pill pill-orange">Ad Design</span>
+          </a></li>
+          <li><a class="folder-link" href="projects.html#socmed-design" data-bouncy="folder" data-tag="open">
+            <span class="folder"><svg class="f-back" viewBox="0 0 200 150" aria-hidden="true"><use href="#folder-back" /></svg><span class="peek"><img src="assets/optimized/social_1-320.webp" alt="" width="320" height="320" draggable="false" /><img src="assets/optimized/social_4-320.webp" alt="" width="320" height="320" draggable="false" /></span><svg class="f-flap" viewBox="0 0 200 150" aria-hidden="true" style="fill:url(#f-yellow)"><use href="#folder-flap" /></svg></span>
+            <span class="label-pill pill-yellow">Social Media</span>
+          </a></li>
+          </ul>
+          <a class="scroll-hint" href="#about">Keep scrolling to get to know me.<i class="arrow" aria-hidden="true"></i></a>
         </div>
+      </section>
 
-        <div class="scroll-hint" aria-hidden="true">
-          <p>Keep scrolling to get to know me.</p>
-          <img src="assets/arrow_down.png" alt="Scroll down" class="scroll-arrow" />
-        </div>
-      </div>
-    </section>
-
-    <!-- about -->
-    <section id="about" class="about-section" aria-labelledby="about-title">
-      <div class="about-bottom-section">
-        <div class="about-bottom-leftcol">
-          <div class="profile-pic">
-            <img src="assets/lawrence.jpg" alt="Portrait of Lawrence" width="300" />
-          </div>
-
-          <div class="contact">
-            <h1>CONTACT</h1>
-
-            <p class="social-media">
-              <i data-lucide="instagram" class="ig-icon" aria-hidden="true"></i>
-              <a href="https://instagram.com/ctrlonzo" target="_blank" rel="noopener noreferrer">@ctrlonzo</a>
-            </p>
-
-            <p class="social-media">
-              <i data-lucide="mail" class="mail-icon" aria-hidden="true"></i>
-              <a href="mailto:designbyalonzo@gmail.com">designbyalonzo@gmail.com</a>
-            </p>
-          </div>
-
-          <div class="technical-skills" aria-labelledby="tech-title">
-            <h1 id="tech-title">TECHNICAL SKILLS</h1>
-
-            <div class="skill-row">
-              <img src="assets/photoshop.png" class="tech-icon" alt="Adobe Photoshop" />
-              <div class="stars" aria-label="Photoshop rating: 4 of 5">
-                <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span>
+      <!-- about -->
+      <section id="about" class="about" aria-labelledby="about-title">
+        <svg class="edge" style="--prev:#F4FBFF" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+        <div class="world" data-world="about" aria-hidden="true"></div>
+        <div class="about-grid">
+          <div class="badge-col">
+            <div class="badge" data-tag="swing me">
+              <span class="strap" aria-hidden="true"></span>
+              <div class="card" id="id-card">
+                <div class="card-face card-front">
+                  <img class="card-photo" src="assets/optimized/lawrence.webp" width="900" height="1200" alt="Portrait of Lawrence" draggable="false" />
+                  <dl class="about-meta">
+                    <div><dt>Name:</dt><dd>Mark Lawrence Garcia</dd></div>
+                    <div><dt>Nickname:</dt><dd>Alonzo</dd></div>
+                    <div><dt>Specialization:</dt><dd>Graphic Design</dd></div>
+                    <div><dt>Program:</dt><dd>Computer Science</dd></div>
+                  </dl>
+                </div>
+                <div class="card-face card-back" aria-hidden="true">
+                  <img src="assets/optimized/logo.webp" width="420" height="251" alt="" draggable="false" />
+                  <span class="barcode"></span>
+                  <p>This card identifies the bearer as officially authorized. Unauthorized use or impersonation is discouraged. Holder may exhibit creativity, sarcasm, and mild mischief. Keep it safe; losing it could result in temporary chaos.</p>
+                </div>
               </div>
             </div>
-
-            <div class="skill-row">
-              <img src="assets/illustrator.png" class="tech-icon" alt="Adobe Illustrator" />
-              <div class="stars" aria-label="Illustrator rating: 3.5 of 5">
-                <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="half">★</span><span class="empty">★</span>
-              </div>
-            </div>
-
-            <div class="skill-row">
-              <img src="assets/canva.jpeg" class="tech-icon canva-rounded" alt="Canva" />
-              <div class="stars" aria-label="Canva rating: 4 of 5">
-                <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span>
-              </div>
-            </div>
+            <button class="label-pill flip-btn" type="button" aria-pressed="false" aria-controls="id-card">Flip the card</button>
           </div>
-        </div>
 
-        <div class="about-right">
-          <div class="about-desc">
-            <h1 id="about-title">ABOUT ME</h1>
-            <p>
-              I've been designing since 2019, beginning as a hobby driven by my love for creativity.
-              Over the years, I've honed my skills through practice and exploration, developing a strong eye
-              for layout, color, and visual storytelling. Graphic design has become more than just a passion,
-              it's a craft I continuously strive to grow and refine.
-            </p>
+          <div class="about-copy">
+            <h2 id="about-title" class="extrude"><span class="oval" aria-hidden="true"></span>About Me</h2>
+            <p class="about-lead">I've been designing since 2019, beginning as a hobby driven by my love for creativity. Over the years, I've honed my skills through practice and exploration, developing a strong eye for layout, color, and visual storytelling. Graphic design has become more than just a passion, it's a craft I continuously strive to grow and refine.</p>
 
-            <ul class="about-meta">
-              <li><b>Name:</b> Mark Lawrence Garcia</li>
-              <li><b>Nickname:</b> Alonzo</li>
-              <li><b>Specialization:</b> Graphic Design</li>
-              <li><b>Program:</b> Computer Science</li>
+            <h3>Personal Skills</h3>
+            <ul class="traits">
+              <li class="label-pill pill-yellow" data-bouncy="pill" data-tag="fling me">Creative</li>
+              <li class="label-pill pill-blue" data-bouncy="pill" data-tag="fling me">Attention to Detail</li>
+              <li class="label-pill pill-pink" data-bouncy="pill" data-tag="fling me">Time Management</li>
+              <li class="label-pill pill-purple" data-bouncy="pill" data-tag="fling me">Communication Skills</li>
+              <li class="label-pill pill-orange" data-bouncy="pill" data-tag="fling me">Approachable and Friendly</li>
+              <li class="label-pill pill-blue" data-bouncy="pill" data-tag="fling me">Focused and Dedicated</li>
+              <li class="label-pill pill-yellow" data-bouncy="pill" data-tag="fling me">Team player</li>
             </ul>
-
-            <hr />
           </div>
 
-          <div class="about-desc">
-            <h1>LANGUAGES</h1>
-            <p><b>Native Language:</b> Tagalog</p>
-            <p><b>Local Language:</b> Kapampangan</p>
-            <p><b>Secondary Language:</b> English</p>
-            <hr />
-          </div>
-
-          <div class="about-desc">
-            <h1>PERSONAL SKILLS</h1>
-            <div class="personal-skills">
-              <div class="skill-container">
-                <p class="personal-skill-list">Creative</p>
-                <p class="personal-skill-list">Attention to Detail</p>
-                <p class="personal-skill-list">Time Management</p>
-                <p class="personal-skill-list">Communication Skills</p>
-                <p class="personal-skill-list">Approachable and Friendly</p>
-                <p class="personal-skill-list">Focused and Dedicated</p>
-                <p class="personal-skill-list">Team player</p>
-              </div>
+          <div class="about-facts">
+            <div>
+              <h3>Technical Skills</h3>
+              <ul class="tools">
+              <li><img src="assets/optimized/photoshop.webp" width="160" height="157" alt="" loading="lazy" /><span>Adobe Photoshop</span><span class="stars" style="--v:4" role="img" aria-label="4 out of 5 stars">★★★★★</span></li>
+              <li><img src="assets/optimized/illustrator.webp" width="160" height="157" alt="" loading="lazy" /><span>Adobe Illustrator</span><span class="stars" style="--v:3.5" role="img" aria-label="3.5 out of 5 stars">★★★★★</span></li>
+              <li><img src="assets/optimized/canva.webp" width="160" height="157" alt="" loading="lazy" /><span>Canva</span><span class="stars" style="--v:4" role="img" aria-label="4 out of 5 stars">★★★★★</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Languages</h3>
+              <dl class="langs">
+                <div><dd>Tagalog</dd><dt>Native Language</dt></div>
+                <div><dd>Kapampangan</dd><dt>Local Language</dt></div>
+                <div><dd>English</dd><dt>Secondary Language</dt></div>
+              </dl>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <p class="contact"><a href="https://instagram.com/ctrlonzo" target="_blank" rel="noopener noreferrer" data-tag="say hi">@ctrlonzo</a><a href="mailto:designbyalonzo@gmail.com" data-tag="say hi">designbyalonzo<wbr />@gmail.com</a></p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- services -->
-    <section class="services-section" id="services" aria-labelledby="services-title">
-      <div class="services-promo">
-        <img src="assets/blob_all.png" alt="" class="promo-blobs" aria-hidden="true" />
-
-        <div class="promo-content" aria-hidden="false">
-          <h2 class="promo-title">Your Next Favorite Design<br />Starts Here.</h2>
-          <a href="index.html#what-i-do-best" class="promo-cta" aria-label="Make it yours — jump to services">
-            <span class="promo-cta-text">Make it yours.</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="banner" id="what-i-do-best">
-        <h1 id="services-title">What I Do Best</h1>
-        <p>Discover the range of services I offer — from concept creation to final delivery.</p>
-      </div>
-
-      <div class="services-1">
-        <a href="projects.html#logo-design" class="service-card">
-          <h3>Logo Design</h3>
-          <p>Your logo is the first impression that lasts forever. I design clean, versatile marks that shine on business cards, billboards, or phone screens. One price, unlimited revisions until it feels undeniably you.</p>
-        </a>
-
-        <a href="projects.html#branding-identity" class="service-card">
-          <h3>Branding Identity</h3>
-          <p>I build complete brand systems: colors, fonts, patterns, guidelines, and every file format. Walk away with a brand that feels 100% you, everywhere.</p>
-        </a>
-
-        <a href="projects.html#poster-design" class="service-card">
-          <h3>Poster Design</h3>
-          <p>I create bold, share-worthy designs for events, movies, or launches that dominate walls and timelines alike. High impact, print-ready, and guaranteed to turn heads instantly.</p>
-        </a>
-      </div>
-
-      <div class="services-2">
-        <a href="projects.html#ad-design" class="service-card">
-          <h3>Advertisement Design</h3>
-          <p>Great ads don’t shout — they spark desire and drive clicks. I craft scroll-stopping visuals for Facebook, Instagram, or billboards that turn ad spend into real sales. Strategy + beauty = results you can measure.</p>
-        </a>
-
-        <a href="projects.html#socmed-design" class="service-card">
-          <h3>Social Media Graphics</h3>
-          <p>Your feed is open 24/7 — make it magnetic. I deliver thumb-stopping posts, stories, reels, and carousels that stay on-brand and load fast. One package or monthly management — either way, engagement skyrockets.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- faqs -->
-    <section id="faqs" aria-labelledby="faqs-title">
-      <div class="container">
-        <h2 id="faqs-title" class="section-title">Got a Question?</h2>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <h3>How long does a logo/branding project take?</h3>
-            <span class="faq-toggle" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer" hidden>
-            <p>Logo projects: 5–10 business days. Full branding packages: 2–4 weeks. I send concepts within 48 hours and offer unlimited revisions until you’re 100% happy — no rushed deadlines, just perfect results.</p>
+      <!-- services -->
+      <section class="services" id="services" aria-labelledby="promo-title">
+        <div class="promo">
+          <svg class="edge" style="--prev:#fff" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+          <div class="world" data-world="promo" aria-hidden="true"></div>
+          <div class="promo-content">
+            <h2 id="promo-title" class="promo-title">Your Next Favorite Design Starts Here.</h2>
+            <a href="#what-i-do-best" class="label-pill promo-cta">Make it yours.</a>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <h3>What files will I receive?</h3>
-            <span class="faq-toggle" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer" hidden>
-            <p>You get everything: AI, EPS, SVG, PNG (transparent + white), JPG, PDF, plus brand guidelines (PDF) for branding packages. Ready for web, print, merch, and social media — no extra fees.</p>
+        <div class="cabinet" id="what-i-do-best">
+          <svg class="edge" style="--prev:#63E000" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+          <div class="banner">
+            <h2 id="services-title" class="extrude"><span class="oval" aria-hidden="true"></span>What I Do Best</h2>
+            <p>Discover the range of services I offer — from concept creation to final delivery.</p>
           </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <h3>Do you offer payment plans?</h3>
-            <span class="faq-toggle" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer" hidden>
-            <p>Yes! 50% upfront, 50% on final delivery. For projects over ₱15,000, I can split into 3 monthly payments (0% interest). Just let me know what works for your budget.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-      lucide.createIcons();
-
-      document.querySelectorAll('.faq-item').forEach(item => {
-        const btn = item.querySelector('.faq-question');
-        const panel = item.querySelector('.faq-answer');
-
-        btn.addEventListener('click', () => {
-          const expanded = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', String(!expanded));
-          if (expanded) panel.setAttribute('hidden', '');
-          else panel.removeAttribute('hidden');
-          item.classList.toggle('active');
-        });
-      });
-    </script>
-
-    <footer class="footer">
-      <div class="footer-content">
-        <div class="footer-left">
-          <ul>
-            <li><a href="index.html#hero">Home</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="projects.html">Works</a></li>
+          <ul class="files">
+          <li class="file" style="--i:0;--c:var(--blue)">
+            <span class="file-tab" aria-hidden="true">Logo Design</span>
+            <a class="file-body" href="projects.html#logo-design" data-tag="open folder">
+              <div class="file-text">
+                <h3>Logo Design</h3>
+                <p class="file-desc">Your logo is the first impression that lasts forever. I design clean, versatile marks that shine on business cards, billboards, or phone screens. One price, unlimited revisions until it feels undeniably you.</p>
+              </div>
+              <div class="file-art art-logo" aria-hidden="true"><img src="assets/optimized/logo_4-800.webp" width="800" height="776" alt="" loading="lazy" /><img src="assets/optimized/logo_2-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/logo_1-800.webp" width="800" height="381" alt="" loading="lazy" /></div>
+            </a>
+          </li>
+          <li class="file" style="--i:1;--c:var(--purple)">
+            <span class="file-tab" aria-hidden="true">Branding Identity</span>
+            <a class="file-body" href="projects.html#branding-identity" data-tag="open folder">
+              <div class="file-text">
+                <h3>Branding Identity</h3>
+                <p class="file-desc">I build complete brand systems: colors, fonts, patterns, guidelines, and every file format. Walk away with a brand that feels 100% you, everywhere.</p>
+              </div>
+              <div class="file-art art-branding" aria-hidden="true"><img src="assets/optimized/branding_3-800.webp" width="800" height="1384" alt="" loading="lazy" /><img src="assets/optimized/branding_1-800.webp" width="800" height="2039" alt="" loading="lazy" /><img src="assets/optimized/branding_2-800.webp" width="800" height="1507" alt="" loading="lazy" /></div>
+            </a>
+          </li>
+          <li class="file" style="--i:2;--c:var(--pink)">
+            <span class="file-tab" aria-hidden="true">Poster Design</span>
+            <a class="file-body" href="projects.html#poster-design" data-tag="open folder">
+              <div class="file-text">
+                <h3>Poster Design</h3>
+                <p class="file-desc">I create bold, share-worthy designs for events, movies, or launches that dominate walls and timelines alike. High impact, print-ready, and guaranteed to turn heads instantly.</p>
+              </div>
+              <div class="file-art art-poster" aria-hidden="true"><img src="assets/optimized/poster_3-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/poster_5-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/poster_2-800.webp" width="800" height="800" alt="" loading="lazy" /></div>
+            </a>
+          </li>
+          <li class="file" style="--i:3;--c:var(--orange)">
+            <span class="file-tab" aria-hidden="true">Ad Design</span>
+            <a class="file-body" href="projects.html#ad-design" data-tag="open folder">
+              <div class="file-text">
+                <h3>Advertisement Design</h3>
+                <p class="file-desc">Great ads don’t shout — they spark desire and drive clicks. I craft scroll-stopping visuals for Facebook, Instagram, or billboards that turn ad spend into real sales. Strategy + beauty = results you can measure.</p>
+              </div>
+              <div class="file-art art-ads" aria-hidden="true"><img src="assets/optimized/ads_8-800.webp" width="800" height="799" alt="" loading="lazy" /><img src="assets/optimized/ads_5-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/ads_1-800.webp" width="800" height="799" alt="" loading="lazy" /></div>
+            </a>
+          </li>
+          <li class="file" style="--i:4;--c:var(--yellow)">
+            <span class="file-tab" aria-hidden="true">Social Media</span>
+            <a class="file-body" href="projects.html#socmed-design" data-tag="open folder">
+              <div class="file-text">
+                <h3>Social Media Graphics</h3>
+                <p class="file-desc">Your feed is open 24/7 — make it magnetic. I deliver thumb-stopping posts, stories, reels, and carousels that stay on-brand and load fast. One package or monthly management — either way, engagement skyrockets.</p>
+              </div>
+              <div class="file-art art-social" aria-hidden="true"><img src="assets/optimized/social_1-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/social_4-800.webp" width="800" height="800" alt="" loading="lazy" /><img src="assets/optimized/social_3-800.webp" width="800" height="800" alt="" loading="lazy" /></div>
+            </a>
+          </li>
           </ul>
         </div>
+      </section>
 
+      <!-- faqs -->
+      <section id="faqs" class="faqs" aria-labelledby="faqs-title">
+        <svg class="edge" style="--prev:#00244B" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+        <div class="world" data-world="faqs" aria-hidden="true"></div>
+        <div class="faqs-inner">
+          <h2 id="faqs-title">Got a Question?</h2>
+          <div class="faq-list">
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-0">How long does a logo/branding project take?<span class="faq-toggle" aria-hidden="true"></span></button></h3>
+            <div class="faq-answer" id="faq-0"><p>Logo projects: 5–10 business days. Full branding packages: 2–4 weeks. I send concepts within 48 hours and offer unlimited revisions until you’re 100% happy — no rushed deadlines, just perfect results.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-1">What files will I receive?<span class="faq-toggle" aria-hidden="true"></span></button></h3>
+            <div class="faq-answer" id="faq-1"><p>You get everything: AI, EPS, SVG, PNG (transparent + white), JPG, PDF, plus brand guidelines (PDF) for branding packages. Ready for web, print, merch, and social media — no extra fees.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-2">Do you offer payment plans?<span class="faq-toggle" aria-hidden="true"></span></button></h3>
+            <div class="faq-answer" id="faq-2"><p>Yes! 50% upfront, 50% on final delivery. For projects over ₱15,000, I can split into 3 monthly payments (0% interest). Just let me know what works for your budget.</p></div>
+          </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="world" data-world="footer" aria-hidden="true"></div>
+      <div class="footer-content">
+        <ul class="footer-links">
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Works</a></li>
+        </ul>
         <div class="footer-center">
-          <img src="assets/logo_blue.png" alt="Design by Alonzo Logo" class="footer-logo" />
+          <img src="assets/optimized/logo.webp" width="420" height="251" alt="Design by Alonzo logo" class="footer-logo" data-bouncy="sticker" loading="lazy" />
           <p>© 2025 Design by Alonzo.<br />Some rights reserved.</p>
         </div>
-
         <div class="footer-right">
           <p><b>Contact Me:</b></p>
           <div class="footer-icons">
-            <a href="https://tiktok.com/@ctrlonzo" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i data-lucide="music"></i></a>
-            <a href="https://instagram.com/ctrlonzo" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i data-lucide="pinterest"></i></a>
+            <a href="https://tiktok.com/@ctrlonzo" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="assets/optimized/icon_tiktok.webp" width="160" height="157" alt="" loading="lazy" /></a>
+            <a href="https://instagram.com/ctrlonzo" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/optimized/icon_instagram.webp" width="160" height="157" alt="" loading="lazy" /></a>
+            <!-- Pinterest: add your profile URL here (assets/icon_pinterest.png is ready). The old link pointed to "#". -->
           </div>
           <p>San Fernando City<br />Pampanga<br />Philippines</p>
         </div>
       </div>
     </footer>
+
+    <button class="motion-btn" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause motion</span></button>
   </body>
 </html>
