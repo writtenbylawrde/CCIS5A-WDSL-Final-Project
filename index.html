@@ -31,11 +31,11 @@
     <!-- shared folder artwork, reused with <use> -->
     <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="f-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#6FE3FF" /></linearGradient>
-        <linearGradient id="f-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#BB84FF" /></linearGradient>
-        <linearGradient id="f-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FF82EB" /></linearGradient>
-        <linearGradient id="f-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FF9B93" /></linearGradient>
-        <linearGradient id="f-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FCFF6B" /></linearGradient>
+        <linearGradient id="f-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#9CEBFA" /></linearGradient>
+        <linearGradient id="f-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#C9A6FF" /></linearGradient>
+        <linearGradient id="f-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FFA9EE" /></linearGradient>
+        <linearGradient id="f-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FFB9B0" /></linearGradient>
+        <linearGradient id="f-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#FBFC9A" /></linearGradient>
         <symbol id="folder-back" viewBox="0 0 200 150"><path d="M10 14h58l18 18h96v110H10z" /></symbol>
         <symbol id="folder-flap" viewBox="0 0 200 150"><path d="M24 62h62l14-13h94l-13 93H10z" /></symbol>
       </defs>
@@ -106,32 +106,18 @@
         <svg class="edge" style="--prev:#F4FBFF" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
         <div class="world" data-world="about" aria-hidden="true"></div>
         <div class="about-grid">
-          <div class="badge-col">
-            <div class="badge" data-tag="swing me">
-              <span class="strap" aria-hidden="true"></span>
-              <div class="card" id="id-card">
-                <div class="card-face card-front">
-                  <img class="card-photo" src="assets/optimized/lawrence.webp" width="900" height="1200" alt="Portrait of Lawrence" draggable="false" />
-                  <dl class="about-meta">
-                    <div><dt>Name:</dt><dd>Mark Lawrence Garcia</dd></div>
-                    <div><dt>Nickname:</dt><dd>Alonzo</dd></div>
-                    <div><dt>Specialization:</dt><dd>Graphic Design</dd></div>
-                    <div><dt>Program:</dt><dd>Computer Science</dd></div>
-                  </dl>
-                </div>
-                <div class="card-face card-back" aria-hidden="true">
-                  <img src="assets/optimized/logo.webp" width="420" height="251" alt="" draggable="false" />
-                  <span class="barcode"></span>
-                  <p>This card identifies the bearer as officially authorized. Unauthorized use or impersonation is discouraged. Holder may exhibit creativity, sarcasm, and mild mischief. Keep it safe; losing it could result in temporary chaos.</p>
-                </div>
-              </div>
-            </div>
-            <button class="label-pill flip-btn" type="button" aria-pressed="false" aria-controls="id-card">Flip the card</button>
-          </div>
+          <img class="id-card" src="assets/optimized/id_front.webp" width="1246" height="728" alt="ID card: portrait of Lawrence Garcia, Computer Science" />
 
           <div class="about-copy">
             <h2 id="about-title" class="extrude"><span class="oval" aria-hidden="true"></span>About Me</h2>
             <p class="about-lead">I've been designing since 2019, beginning as a hobby driven by my love for creativity. Over the years, I've honed my skills through practice and exploration, developing a strong eye for layout, color, and visual storytelling. Graphic design has become more than just a passion, it's a craft I continuously strive to grow and refine.</p>
+
+            <dl class="about-meta">
+              <div><dt>Name:</dt><dd>Mark Lawrence Garcia</dd></div>
+              <div><dt>Nickname:</dt><dd>Alonzo</dd></div>
+              <div><dt>Specialization:</dt><dd>Graphic Design</dd></div>
+              <div><dt>Program:</dt><dd>Computer Science</dd></div>
+            </dl>
 
             <h3>Personal Skills</h3>
             <ul class="traits">
@@ -182,7 +168,7 @@
         </div>
 
         <div class="cabinet" id="what-i-do-best">
-          <svg class="edge" style="--prev:#63E000" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+          <svg class="edge" style="--prev:#D9F7BC" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
           <div class="banner">
             <h2 id="services-title" class="extrude"><span class="oval" aria-hidden="true"></span>What I Do Best</h2>
             <p>Discover the range of services I offer — from concept creation to final delivery.</p>
@@ -244,7 +230,7 @@
 
       <!-- faqs -->
       <section id="faqs" class="faqs" aria-labelledby="faqs-title">
-        <svg class="edge" style="--prev:#00244B" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
+        <svg class="edge" style="--prev:#D3EDFD" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path class="edge-fill" d="M0 60H100" /><path class="edge-line" d="M0 60H100" /></svg>
         <div class="world" data-world="faqs" aria-hidden="true"></div>
         <div class="faqs-inner">
           <h2 id="faqs-title">Got a Question?</h2>

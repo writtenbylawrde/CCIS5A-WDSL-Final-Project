@@ -12,19 +12,14 @@
   const { clamp } = S;
 
   S.start();
-  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.work, .badge')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.work')) e.preventDefault(); });
 
-  /* ---------- opening: the title drops in letter by letter ---------- */
+  /* ---------- opening: the title settles in, letter by letter ---------- */
 
   if (!S.isStill() && scrollY < 200) {
-    S.bouncers.forEach(b => {
-      const kind = b.el.dataset.bouncy;
-      if (kind === 'letter' || (kind === 'sticker' && b.el.matches('.warning'))) {
-        b.y = -innerHeight * S.rand(.7, 1.3); b.r = S.rand(-1.2, 1.2);
-      } else if (kind === 'folder') { b.y = innerHeight * S.rand(.4, .9); b.r = S.rand(-.5, .5); }
-      else return;
-      b.write();
-    });
+    $$('.ltr, .folder-link .folder, .words img').forEach((el, i) => el.animate(
+      [{ opacity: 0, translate: '0 22px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 700, delay: i * 35, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
   }
   root.classList.add('ready');
 
@@ -98,7 +93,7 @@
   const seen = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
   }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.about-lead, .about h3, .tools li, .langs div, .promo-title, .banner, .faqs h2, .faq-item, .project h2, .logo-tile, .sheet').forEach(el => {
+  $$('.id-card, .about-lead, .about h3, .tools li, .langs div, .promo-title, .banner, .faqs h2, .faq-item, .project h2, .logo-tile, .sheet').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--n', [...el.parentElement.children].indexOf(el) % 5);
     seen.observe(el);
@@ -107,19 +102,7 @@
   /* ---------- small surprises ---------- */
 
   const vibe = $('.vibe');
-  if (vibe) vibe.addEventListener('click', () => { S.vibe(); vibe.classList.add('on'); setTimeout(() => vibe.classList.remove('on'), 3600); });
-  $$('.hero, .projects-hero').forEach(h => h.addEventListener('click', e => {
-    if (!e.target.closest('a, button, .shape, [data-bouncy]')) S.pop(e.clientX, e.clientY, 6);
-  }));
-  const cta = $('.promo-cta');
-  if (cta) cta.addEventListener('click', e => { const r = cta.getBoundingClientRect(); S.pop(r.left + r.width / 2, r.top + r.height / 2, 18, 1.6); });
-
-  const flip = $('.flip-btn');
-  if (flip) flip.addEventListener('click', () => {
-    const on = flip.getAttribute('aria-pressed') !== 'true', card = $('.card');
-    flip.setAttribute('aria-pressed', on); card.classList.toggle('flipped', on);
-    $('.card-back').setAttribute('aria-hidden', !on); $('.card-front').setAttribute('aria-hidden', on);
-  });
+  if (vibe) vibe.addEventListener('click', () => { S.vibe(); vibe.classList.add('on'); setTimeout(() => vibe.classList.remove('on'), 1400); });
 
   /* ---------- FAQ ---------- */
 
@@ -156,9 +139,9 @@
   const ads = S.bouncers.filter(b => b.el.dataset.bouncy === 'card');
   const focusAd = hit => ads.forEach(b => {
     if (!hit || S.isStill()) { b.tx = b.ty = b.tr = 0; b.ts = 1; b.el.style.zIndex = ''; return; }
-    if (b === hit) { b.tx = b.ty = 0; b.tr = -.03; b.ts = 1.16; b.el.style.zIndex = 5; return; }
-    const dx = b.bx - hit.bx, dy = b.by - hit.by, d = Math.hypot(dx, dy) || 1, f = 34 * Math.exp(-d / 620);
-    b.tx = dx / d * f; b.ty = dy / d * f; b.tr = dx / d * .05; b.ts = .95;
+    if (b === hit) { b.tx = b.ty = 0; b.tr = 0; b.ts = 1.05; b.el.style.zIndex = 5; return; }
+    const dx = b.bx - hit.bx, dy = b.by - hit.by, d = Math.hypot(dx, dy) || 1, f = 9 * Math.exp(-d / 620);
+    b.tx = dx / d * f; b.ty = dy / d * f; b.tr = 0; b.ts = .985;
   });
   ads.forEach(b => {
     if (finePointer) b.el.addEventListener('pointerenter', () => { focusAd(b); S.wake(); });
@@ -181,7 +164,7 @@
         let d = ((i - pos) % N + N) % N; if (d > N / 2) d -= N;
         const a = Math.abs(d), lift = drag && a < .6 ? drag.dy * .5 : 0;
         const x = Math.sign(d) * (Math.min(a, 1) * step * 1.35 + Math.max(0, a - 1) * step * .8);
-        c.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${(Math.min(a, 3) ** 1.5 * 13 + lift).toFixed(1)}px) rotate(${(d * 6.5).toFixed(2)}deg) scale(${(1 - Math.min(a, 3.5) * .085).toFixed(3)})`;
+        c.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${(Math.min(a, 3) ** 1.5 * 13 + lift).toFixed(1)}px) rotate(${(d * 3).toFixed(2)}deg) scale(${(1 - Math.min(a, 3.5) * .085).toFixed(3)})`;
         c.style.zIndex = 20 - Math.round(a * 4);
         c.style.opacity = clamp((3.5 - a) * 5, 0, 1);
         c.style.visibility = a > 3.45 ? 'hidden' : '';
@@ -243,7 +226,7 @@
     S.extras.push(dt => {
       if (!on || drag || settled) return;
       const n = Math.max(1, Math.ceil(dt / .009)), t = dt / n;
-      for (let i = 0; i < n; i++) { vel += ((goal - pos) * 95 - vel * 12) * t; pos += vel * t; }
+      for (let i = 0; i < n; i++) { vel += ((goal - pos) * 80 - vel * 17) * t; pos += vel * t; }
       if (Math.abs(goal - pos) < .0005 && Math.abs(vel) < .002) { pos = goal; vel = 0; settled = true; }
       layout();
     });
@@ -271,7 +254,7 @@
       img.style.setProperty('--ar', a.dataset.w / a.dataset.h);
       stage.scrollTop = 0; stage.tabIndex = tall ? 0 : -1;
       title.textContent = `${a.dataset.title} (${at + 1} of ${set.length})`;
-      if (dir) animate([{ transform: `translateX(${dir * 60}vw) rotate(${dir * 14}deg)` }, { transform: 'none' }], { duration: 750, easing: SPRING });
+      if (dir) animate([{ transform: `translateX(${dir * 48}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: SPRING });
     };
     const step = d => { at = (at + d + set.length) % set.length; show(d); };
     const open = a => {
@@ -281,7 +264,7 @@
       const tile = a.closest('.logo-tile'); if (tile) viewer.style.setProperty('--c', getComputedStyle(tile).backgroundColor);
       viewer.showModal(); show(0);
       const r = $('img', a).getBoundingClientRect(), q = img.getBoundingClientRect(), k = r.width / q.width;
-      animate([{ transformOrigin: '0 0', transform: `translate(${r.left - q.left}px,${r.top - q.top}px) scale(${k})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 700, easing: SPRING });
+      animate([{ transformOrigin: '0 0', transform: `translate(${r.left - q.left}px,${r.top - q.top}px) scale(${k})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 480, easing: SPRING });
     };
     document.addEventListener('click', e => {
       const a = e.target.closest('.work');
@@ -302,17 +285,17 @@
     });
   }
 
-  /* ---------- cursor: a design-tool arrow (CSS) towing a little star that
-                turns into a label over things you can play with ---------- */
+  /* ---------- cursor: a design-tool arrow (CSS) with a small label over
+                things you can play with ---------- */
 
   if (finePointer) {
     root.classList.add('has-cursor');
     const tag = document.createElement('div');
     tag.className = 'cursor-tag'; tag.setAttribute('aria-hidden', 'true');
-    tag.innerHTML = '<svg viewBox="-50 -50 100 100"><path d="M0-46 13-15 46-14 20 7 29 40 0 21-29 40-20 7-46-14-13-15Z"/></svg><b></b>';
+    tag.innerHTML = '<b></b>';
     let host = document.body; host.append(tag);
-    const word = $('b', tag), star = $('svg', tag), m = S.mouse;
-    let x = 0, y = 0, vx = 0, vy = 0, spin = 0, shown = false, label = '';
+    const word = $('b', tag), m = S.mouse;
+    let x = 0, y = 0, vx = 0, vy = 0, shown = false, label = '';
     const relabel = t => {
       const el = t && t.closest && t.closest('[data-tag], .shape, .ltr');
       const next = !el ? '' : el.dataset.tag || (S.isStill() ? '' : el.matches('.ltr') ? 'grab a letter' : 'throw me');
@@ -326,10 +309,8 @@
       if (m.near !== shown) { shown = m.near; tag.classList.toggle('on', shown); if (shown) { x = m.x; y = m.y; } }
       if (!shown) return;
       const n = Math.max(1, Math.ceil(dt / .009)), t = dt / n;
-      for (let i = 0; i < n; i++) { vx += ((m.x + 20 - x) * 260 - vx * 21) * t; vy += ((m.y + 22 - y) * 260 - vy * 21) * t; x += vx * t; y += vy * t; }
-      spin += (40 + Math.hypot(vx, vy) * .5) * dt;
-      tag.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${clamp(vx * .012, -22, 22).toFixed(1)}deg)`;
-      star.style.transform = `rotate(${spin.toFixed(0)}deg)`;
+      for (let i = 0; i < n; i++) { vx += ((m.x + 20 - x) * 260 - vx * 32) * t; vy += ((m.y + 22 - y) * 260 - vy * 32) * t; x += vx * t; y += vy * t; }
+      tag.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     });
   }
 })();
